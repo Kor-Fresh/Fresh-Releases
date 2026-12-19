@@ -1,40 +1,62 @@
-# CeliFlow Releases
+[한국어 보기](README.ko.md) · [All downloads](../../README.md)
 
-CeliFlow는 영상을 한 프레임씩 살펴보고 화면에 선을 그리거나 원하는 장면에 메모를 남길 수 있는 Windows 플레이어입니다. 같은 Wi-Fi에서 아이폰의 사진과 영상을 PC로 전송할 수 있습니다.
+# CeliFlow for Windows
 
-## Windows 다운로드
+Find the exact frame where a movement changes direction, draw over it and save a note that takes you back to that moment. You can review files already on your PC or send them from an iPhone using Safari.
 
-**[최신 Windows x64 버전 다운로드](https://github.com/Kor-Fresh/Fresh-Releases/releases/tag/celiflow-v0.0.4)** · 릴리스의 **Assets**에서 이름이 `-win-x64.zip`으로 끝나는 파일을 받으세요.
+**[Download CeliFlow 0.0.5 for Windows x64](https://github.com/Kor-Fresh/Fresh-Releases/releases/download/celiflow-v0.0.5/CeliFlow-v0.0.5-win-x64.zip)** · [Release page and SHA-256](https://github.com/Kor-Fresh/Fresh-Releases/releases/tag/celiflow-v0.0.5)
 
-1. ZIP을 새 폴더에 모두 풀고 `CeliFlow.exe`를 실행합니다.
-2. 탐색기에서 영상을 왼쪽 보관함으로 끌어 놓습니다. 아이폰에서 보내려면 PC의 **아이폰 연결**을 열고 같은 Wi-Fi에 연결한 아이폰으로 QR을 스캔합니다.
-3. 영상을 선택한 뒤 **Space**로 재생하거나 멈추고, **←** · **→**로 한 프레임씩 이동합니다.
+## Start a review
 
-실행에 필요한 .NET 런타임과 재생 엔진이 포함되어 있습니다. 구성 요소의 라이선스와 재생 엔진 빌드 정보는 ZIP의 `licenses/` 폴더에 있습니다.
+1. Extract the entire ZIP to a new folder. Keep `CeliFlow.exe`, `runtime` and `licenses` together. The ZIP includes the .NET runtime and playback engine.
+2. Run `CeliFlow.exe`. Drag a video from File Explorer into the library on the left, or press **Ctrl+O**. The Korean button names below match the app.
+3. Select the clip and press **Space** to pause near the movement. Press **←** or **→** to find the exact frame. Press **L** at the start, again at the end and once more to clear the loop.
 
-## 주요 기능 미리보기
+![A pendulum clip opens from the library. The reviewer steps forward and sets two loop points on the timeline.](docs/media/frame-review.gif)
 
-### 한 프레임씩 살펴보고 구간 반복하기
+## Bring in photos and videos from an iPhone
 
-보관함에서 영상을 열고 **← / →**로 진자의 움직임을 한 프레임씩 따라가 보세요. 반복해서 보고 싶은 장면의 시작과 끝에서 **L**을 한 번씩 누르면 그 사이만 재생됩니다.
+Connect your PC and iPhone to the same trusted local network. A wired PC on the same router also works. Open **아이폰에서 받기** in the upper right and scan the QR code with the iPhone camera. Keep the page open in Safari during transfer. No extra phone app is required.
 
-![보관함에서 진자 영상을 열고 다음 프레임으로 이동한 뒤 타임라인에 반복 구간을 지정하는 모습](docs/media/frame-review.gif)
+### Send a selection from the phone
 
-### 아이폰 사진과 영상을 PC로 가져오기
+Choose **바로 보내기** in Safari, select your files and tap **전송 요청**. Check the filenames and sizes on the PC before choosing **수신 승인**. Select **수신을 켜 둔 채 리뷰하기** to open completed files while the rest arrive.
 
-| 아이폰에서 바로 보내기 | PC에서 골라 가져오기 |
+![The phone requests a transfer and the PC displays the files for approval.](docs/media/phone-send.gif)
+
+### Choose files from the PC
+
+On the iPhone, choose **공유할 사진·영상 선택**. Only the items you select appear on the PC. Open **연결 기기**, choose the phone and files, then click **선택 파일 가져오기**. Cancelling leaves completed files in your library.
+
+![The phone shares a selection and the reviewer imports individual items from the connected devices tab.](docs/media/device-pull.gif)
+
+**Network safety.** Receiving starts automatically and uses local HTTP. Closing the receiver window keeps it running. Choose **내부 IP · 포트 → 수신 중지** to stop it. If the QR code fails, enter the displayed address and port in Safari. Check that the network allows devices to communicate and Windows Firewall permits the app on your private network.
+
+## Draw over a frame
+
+Scroll over a detail to zoom up to 8×. Hold **Ctrl** and drag with the left mouse button to pan. Press **P** to draw, then use the left or right button for different colors. Click a color swatch with either button to assign it. Press **H** to compare the marked frame with the original.
+
+![A yellow line marks the pendulum’s highest point at 150% zoom. H hides the line for comparison.](docs/media/zoom-ink.gif)
+
+## Return to a saved moment
+
+Right-click a library card, choose **메모 작성·수정…** and click **시각 넣기**. Add an observation next to the timestamp and save with **Ctrl+Enter**. Later, search for a word with **Ctrl+F**. Right-click the matching card and choose **메모 시점으로 이동** to jump back.
+
+![A note records the one-second mark. Searching the Korean word for direction finds the clip again.](docs/media/timestamp-note.gif)
+
+| Shortcut | Action |
 | --- | --- |
-| ![PC의 QR을 열고 아이폰에서 전송을 요청한 뒤 PC에서 파일명을 확인하고 승인하는 모습](docs/media/phone-send.gif) | ![아이폰에서 파일을 공유 목록에 추가한 뒤 PC의 연결 기기 탭에서 가져올 파일을 선택하는 모습](docs/media/device-pull.gif) |
-| 아이폰에서 파일을 고르고 PC에서 **수신 승인**을 누릅니다. | 아이폰에서 공유할 파일을 고르면 PC의 **연결 기기** 탭에서 필요한 항목만 가져올 수 있습니다. |
+| Ctrl+V | Add files copied in File Explorer |
+| Alt+↑ / ↓ | Open the previous or next file in the current results |
+| Ctrl+← / → | Skip backward or forward five seconds |
+| 0 | Fit the image to the window |
+| Ctrl+Z / Ctrl+Y | Undo or redo drawing changes |
+| F11 / Esc | Toggle focus view or return to normal view |
+| M | Toggle mute |
 
-### 확대해서 표시하고 원본과 비교하기
+## Files and updates
 
-확인할 위치에 커서를 두고 **마우스 휠**로 확대하세요. **P**로 펜을 켜서 표시하고 **H**를 누르면 같은 프레임에서 표시를 숨기거나 다시 볼 수 있습니다.
-
-![진자의 정점을 150%로 확대하고 노란 펜 표시를 켰다가 숨겨 같은 프레임을 비교하는 모습](docs/media/zoom-ink.gif)
-
-### 장면에 메모를 남기고 다시 찾기
-
-보관함 카드의 **메모 작성·수정… → 시각 넣기**로 현재 프레임을 기록하세요. 나중에 메모 속 단어로 카드를 검색하고 **메모 시점으로 이동**에서 해당 장면을 다시 열 수 있습니다.
-
-![파일 메모에 1초 시점과 관찰 내용을 저장하고 보관함에서 ‘방향’으로 검색하는 모습](docs/media/timestamp-note.gif)
+- Received files go into **Videos → CeliFlow**. The library links to PC files at their original paths. **보관함에서만 제외** removes a library entry and leaves the file on disk.
+- Notes and drawings are saved in `.celiflow-notes` and `.celiflow-ink` in the library folder. Back up these folders with your media.
+- **Upgrading from 0.0.4 or earlier?** Download the ZIP above manually. Starting with 0.0.5, CeliFlow checks Fresh-Releases at launch for stable `celiflow-vX.Y.Z` releases with a Windows x64 ZIP. Other products and preview releases are skipped.
+- When a newer version is available, select the download button beside the version number to open the ZIP in your browser. Close the old app, extract the new ZIP into a separate folder and launch the new copy. If the check is unavailable, review and transfer still work.

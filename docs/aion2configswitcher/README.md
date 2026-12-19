@@ -1,43 +1,39 @@
-# Aion2ConfigSwitcher Release
+[한국어 보기](README.ko.md) · [All downloads](../../README.md)
 
-AION2 `Engine.ini` 설정을 PC 사양에 맞게 전환하는 Windows용 단독 실행 프로그램입니다.
+# Aion2ConfigSwitcher
 
-## 다운로드
+Choose a graphics preset for your PC, preview the resulting AION2 `Engine.ini`, and apply it from one window. The Windows app uses Korean labels. This guide pairs each action with its on-screen name.
 
-[Windows 다운로드](https://github.com/Kor-Fresh/Fresh-Releases/releases/tag/aion2configswitcher-v1.0.2)
+**[Download v1.0.3 for Windows x64](https://github.com/Kor-Fresh/Fresh-Releases/releases/tag/aion2configswitcher-v1.0.3)** · Under **Assets**, choose `Aion2ConfigSwitcher.exe`. Run the standalone file directly.
 
-- `Aion2ConfigSwitcher.exe`
+> **Back up your current settings first.** Applying a preset replaces the entire `Engine.ini`, including any manual edits. Close AION2 before applying changes.
 
-설치가 필요 없는 단독 실행 파일입니다.
+## Choose a preset
 
-## 주요 기능
+![Balanced preset with CPU, GPU and RAM controls on the left and a preview on the right](media/aion2-presets.png)
 
-- AION2 설정 파일 경로 자동 탐지
-- CPU / GPU / RAM 기준 프리셋 선택
-- 프리셋 모드 지원
-  - 설정끄기
-  - 밸런스
-  - 프레임
-- 선택한 프리셋을 `Engine.ini`에 적용
-- 밸런스 / 프레임 적용 시 `Engine.ini` 읽기전용 설정
-- 설정끄기 적용 시 일반 파일로 저장
-- 설정 폴더 열기 기능
+1. Check the detected folder under **설정 파일 경로**. Select **설정 폴더 열기** to open it in Explorer. This creates the folder if it is missing. Copy any existing `Engine.ini` to a separate backup location.
+2. Select **밸런스** or **프레임**. Choose your CPU tier, GPU tier, RAM type and capacity on the left. The **?** buttons show hardware examples.
+3. In **미리보기**, review your selection under **설정 값**. Switch to **Engine.ini** to inspect the text that will be saved.
+4. Select **적용**. Check the status below the buttons for a successful save, then start AION2.
 
+| Mode | What the app writes | File after applying |
+| --- | --- | --- |
+| 밸런스 · Balanced | Balanced preset for the chosen hardware | Read-only |
+| 프레임 · Frame rate | Frame-rate preset for the chosen hardware | Read-only |
+| 커스텀 · Custom | Base settings and the individual options you enable | Writable |
+| 설정끄기 · Off | The app’s base configuration | Writable |
 
-## 사용 방법
+## Fine-tune individual options
 
-1. `Aion2ConfigSwitcher.exe`를 실행합니다.
-2. CPU, GPU, RAM 타입, RAM 용량을 선택합니다.
-3. 프리셋 모드를 선택합니다.
-4. `적용` 버튼을 누릅니다.
+![Custom mode showing sliders, selected values, effects and performance notes](media/aion2-custom.png)
 
-## 주의사항
+Choose your hardware and starting preset **before** switching to **커스텀**. The app disables the hardware controls in this mode and uses matching values from the previous Balanced or Frame rate preset. In **설정 값**, move a slider to change an option. The lowest position, **사용안함**, omits that option. Review the **Engine.ini** tab again before applying.
 
-- 프로그램은 `Engine.ini` 파일을 수정합니다.
-- 안정적인 적용을 위해 관리자 권한으로 실행됩니다.
-- AION2가 실행 중인 상태에서는 설정 적용이 정상 반영되지 않을 수 있습니다.
-- 설정 적용 후 게임을 재실행하는 것을 권장합니다.
+Both images are off-screen renders of the v1.0.3 interface using an example folder path.
 
-## 업데이트
+## Restore or update
 
-1.0.2까지의 프로그램은 이전 배포 주소에서 새 버전을 확인합니다. [제품별 다운로드 표](../../README.md)에서 버전을 확인하고 EXE를 직접 받아 주세요.
+- **Restore your own configuration.** Close the game, clear the file’s read-only attribute if needed, and put your backup back in the detected folder. **설정끄기** writes a base file and cannot recover previous edits.
+- **Moving from v1.0.2 or earlier.** Those builds check the retired release repository. Download v1.0.3 manually once, close the old app and replace its EXE.
+- **From v1.0.3 onward.** On startup the app checks stable `aion2configswitcher-vX.Y.Z` releases in Fresh-Releases. Select **업데이트** when offered. The app verifies the downloaded EXE’s SHA-256 before replacing the current file and restarting.
